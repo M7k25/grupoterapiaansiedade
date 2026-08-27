@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inscrição para Grupoterapia</title>
+<meta name="description" content="Formulário de inscrição para terapia grupal interventiva sobre ansiedade." />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:title" content="Inscrição para Grupoterapia sobre Ansiedade" />
+<meta property="og:description" content="Demonstre interesse em participar de um grupo terapêutico focado em manejo da ansiedade." />
+<meta property="og:image" content="https://SEU-DOMINIO.com/preview.jpg" />
+<meta property="og:url" content="https://SEU-DOMINIO.com/" />
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Ccircle cx='17' cy='17' r='15.5' fill='none' stroke='%235c7b6b' stroke-width='2.5'/%3E%3Ccircle cx='17' cy='17' r='9' fill='%235c7b6b' opacity='.55'/%3E%3C/svg%3E" />
+<meta name="twitter:card" content="summary" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-1:#f3f1e9;
+  --bg-2:#e9ecdf;
+  --card:#fffdf8;
+  --text:#2b2f28;
+  --muted:#5c6355;
+  --border:#e1ddce;
+  --primary:#5c7b6b;
+  --primary-hover:#4a6759;
+  --primary-soft:#e6ede7;
+  --accent:#c98a6b;
+  --error:#b5533e;
+  --radius-lg:22px;
+  --radius-md:14px;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Public Sans',system-ui,-apple-system,sans-serif;
+  color:var(--text);
+  padding:56px 16px;
+  min-height:100vh;
+  background:
+    radial-gradient(720px 420px at 18% -8%, var(--bg-2), transparent 60%),
+    radial-gradient(600px 500px at 100% 10%, #f0e3d6, transparent 55%),
+    var(--bg-1);
+}
+
+.breath-wrap{
+  max-width:620px;
+  margin:0 auto 22px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.breath{
+  width:34px;height:34px;border-radius:50%;
+  border:1.5px solid var(--primary);
+  position:relative;
+  flex:none;
+}
+.breath::after{
+  content:"";
+  position:absolute;inset:6px;
+  border-radius:50%;
+  background:var(--primary);
+  opacity:.35;
+  animation:breathe 5.5s ease-in-out infinite;
+}
+@keyframes breathe{
+  0%,100%{transform:scale(.55);opacity:.25}
+  50%{transform:scale(1);opacity:.55}
+}
+.breath-label{
+  font-size:12.5px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:600;
+}
+
+.card{
+  max-width:620px;margin:0 auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:40px 36px;
+  box-shadow:0 20px 45px -25px rgba(43,47,40,.35), 0 2px 8px rgba(43,47,40,.04);
+}
+h1{
+  margin:0 0 10px;
+  font-family:'Fraunces',serif;
+  font-weight:500;
+  font-size:30px;
+  line-height:1.2;
+  letter-spacing:-.01em;
+}
+.sub{margin:0 0 32px;color:var(--muted);font-size:15px;line-height:1.55;max-width:48ch}
+label{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px;color:#4a5047}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.counter{font-size:12px;font-weight:500;color:var(--muted)}
+input[type=text],input[type=number],input[type=email],input[type=tel],textarea{
+  width:100%;padding:12px 14px;font-size:15px;font-family:inherit;color:var(--text);
+  background:#fdfcf9;border:1px solid var(--border);border-radius:var(--radius-md);outline:none;
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+input::placeholder,textarea::placeholder{color:#a7ac9e}
+input:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 4px var(--primary-soft)}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:var(--error)}
+textarea{resize:vertical;min-height:110px;line-height:1.5}
+.field{margin-bottom:22px}
+.check{
+  display:flex;gap:14px;align-items:flex-start;
+  border:1px solid var(--border);border-radius:var(--radius-md);
+  padding:16px;margin-bottom:14px;
+  background:#fdfcf9;
+  transition:border-color .15s ease, background .15s ease;
+}
+.check:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.check input{margin-top:3px;width:17px;height:17px;accent-color:var(--primary);flex:none}
+.check label{margin:0;font-weight:600;font-size:14.5px;color:var(--text)}
+.check small{display:block;color:var(--muted);font-weight:400;margin-top:3px;font-size:13px}
+.check.consent{border-color:var(--border)}
+.privacy-link{color:var(--primary);text-decoration:underline;font-weight:600;cursor:pointer}
+.err{color:var(--error);font-size:13px;margin-top:7px;display:none}
+button{
+  width:100%;padding:14px;font-size:15px;font-weight:600;color:#fff;
+  background:var(--primary);border:0;border-radius:var(--radius-md);cursor:pointer;margin-top:10px;
+  transition:background .15s ease, transform .1s ease;
+}
+button:hover{background:var(--primary-hover)}
+button:active{transform:scale(.99)}
+button:disabled{opacity:.6;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.check:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+
+.hp-field{position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden}
+
+#ok{display:none;text-align:center}
+#ok .breath-wrap{justify-content:center}
+#ok h1{margin-bottom:12px}
+
+#privacyModal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(43,47,40,0.6);
+  z-index:9999;
+  padding:20px 16px;
+  overflow-y:auto;
+}
+#privacyModal main{
+  max-width:680px;
+  margin:20px auto;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:40px 36px;
+  box-shadow:0 20px 45px -25px rgba(43,47,40,.35);
+}
+#privacyModal h1{font-family:'Fraunces',serif;font-weight:600;font-size:28px;margin:0 0 8px}
+#privacyModal h2{font-size:18px;margin:32px 0 8px}
+#privacyModal p,#privacyModal li{line-height:1.6;color:var(--text);font-size:15px}
+#privacyModal .muted{color:var(--muted);font-size:13.5px}
+#privacyModal a{color:var(--primary)}
+#privacyModal .back{display:inline-block;margin-top:32px;font-weight:600;color:var(--primary);text-decoration:none;cursor:pointer}
+#privacyModal mark{background:#f0e3d6;padding:0 4px;border-radius:4px}
+
+@media (prefers-reduced-motion: reduce){
+  .breath::after{animation:none;opacity:.4;transform:scale(.8)}
+}
+@media (max-width:480px){
+  .card{padding:30px 22px;border-radius:18px}
+  #privacyModal main{padding:30px 22px;border-radius:18px}
+  h1{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<div id="ok" role="status">
+  <div class="breath-wrap"><span class="breath" aria-hidden="true"></span><span class="breath-label">Inscrição recebida</span></div>
+  <main class="card">
+    <h1>Inscrição enviada!</h1>
+    <p class="sub">Obrigado pelo interesse. Entraremos em contato em breve com mais informações sobre a terapia grupal.</p>
+    <p class="sub" style="margin-top:-16px">Dúvida urgente? Fale pelo <a class="privacy-link" href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>.</p>
+    <button type="button" onclick="location.reload()">Fazer nova inscrição</button>
+  </main>
+</div>
+
+<div id="formWrap">
+  <div class="breath-wrap"><span class="breath" aria-hidden="true"></span><span class="breath-label">Grupoterapia · Ansiedade</span></div>
+  <main class="card">
+    <form id="form" novalidate>
+      <h1>Inscrição para Grupoterapia</h1>
+      <p class="sub">Preencha os dados abaixo para demonstrar interesse em participar da terapia grupal interventiva. Vamos usar essas informações só para te contatar sobre o grupo.</p>
+
+      <div class="hp-field" aria-hidden="true">
+        <label for="website">Não preencha este campo</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="name">Nome completo</label>
+        <input id="name" name="name" type="text" placeholder="Seu nome completo" required aria-describedby="err-name" autocomplete="name" />
+        <p class="err" id="err-name" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="age">Idade</label>
+        <input id="age" name="age" type="number" placeholder="Ex: 22" required min="12" max="110" aria-describedby="err-age" />
+        <p class="err" id="err-age" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="seu@email.com" required aria-describedby="err-email" autocomplete="email" />
+        <p class="err" id="err-email" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="phone">Telefone</label>
+        <input id="phone" name="phone" type="tel" placeholder="(11) 99999-9999" required aria-describedby="err-phone" maxlength="15" autocomplete="tel" />
+        <p class="err" id="err-phone" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <label for="city">Cidade</label>
+        <input id="city" name="city" type="text" placeholder="Ex: Manhuaçu, MG" required aria-describedby="err-city" autocomplete="address-level2" />
+        <p class="err" id="err-city" role="alert" aria-live="polite"></p>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="interestReason" style="margin-bottom:0">Motivo de interesse</label>
+          <span class="counter" id="interestReasonCounter">0/500</span>
+        </div>
+        <textarea id="interestReason" name="interestReason" placeholder="Conte um pouco sobre o que te motiva a participar..." required maxlength="500" aria-describedby="err-interestReason hint-interestReason" style="margin-top:7px"></textarea>
+        <p class="err" id="err-interestReason" role="alert" aria-live="polite"></p>
+        <p id="hint-interestReason" style="margin:10px 0 0;font-size:14px;font-weight:700;color:var(--text);line-height:1.5">
+          Este formulário não é um canal de urgência e pode levar alguns dias para ser respondido.
+          Se você está em crise agora, ligue <strong>188</strong> (CVV, 24h), vá ao pronto-socorro mais próximo ou busque terapia.
+        </p>
+      </div>
+
+      <div class="field">
+        <label for="referralSource">Como você conheceu o grupo? <span style="font-weight:400;color:var(--muted)">(opcional)</span></label>
+        <select id="referralSource" name="referralSource" style="width:100%;padding:12px 14px;font-size:15px;font-family:inherit;color:var(--text);background:#fdfcf9;border:1px solid var(--border);border-radius:var(--radius-md)">
+          <option value="">Selecione</option>
+          <option value="indicacao">Indicação de amigo/familiar</option>
+          <option value="redes-sociais">Redes sociais</option>
+          <option value="busca-online">Busca online</option>
+          <option value="profissional-saude">Encaminhamento de profissional de saúde</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+
+      <div class="check">
+        <input id="availableAtNight" type="checkbox" />
+        <label for="availableAtNight">Tenho disponibilidade durante a noite
+          <small>Encontros a partir das 19h com duração de 1h e 40min</small>
+        </label>
+      </div>
+
+      <div class="check">
+        <input id="wantsAnxietyGroup" type="checkbox" />
+        <label for="wantsAnxietyGroup">Gostaria de participar de uma grupoterapia sobre ansiedade
+          <small>Grupo temático focado em manejo da ansiedade</small>
+        </label>
+      </div>
+
+      <div class="check consent">
+        <input id="consent" type="checkbox" required aria-describedby="err-consent" />
+        <label for="consent">Autorizo o uso dos meus dados para contato sobre o grupo
+          <small>Seus dados são usados só para esse fim, conforme a nossa <a class="privacy-link" onclick="openPrivacy(); return false;">política de privacidade</a>.</small>
+        </label>
+      </div>
+      <p class="err" id="err-consent" role="alert" aria-live="polite"></p>
+
+      <button type="submit" id="btn">Enviar inscrição</button>
+      <p class="err" id="err-form" role="alert" aria-live="polite"></p>
+    </form>
+  </main>
+</div>
+
+<div id="privacyModal" role="dialog" aria-modal="true">
+  <main>
+    <h1>Política de Privacidade</h1>
+    <p class="muted">Última atualização: <mark>[18/08/2026]</mark></p>
+
+    <p>Esta página explica como tratamos os dados que você envia ao se inscrever na grupoterapia sobre manejo da ansiedade.</p>
+
+    <h2>1. Quem trata os dados</h2>
+  <p><strong>Responsáveis pela aplicação:</strong></p>
+<ul style="margin-bottom: 25px;"> <!-- Espaçamento aqui -->
+  <li>Alunos do 6º período do curso de Bacharelado em Psicologia</li>
+  <li>Centro Universitário UNIFACIG (Manhuaçu/MG)</li>
+  <li>Bárbara Silva Maia</li>
+  <li>Lorraini Santos Avelino</li>
+  <li>Luciene Rosa De Paula</li>
+  <li>Maria Clara de Souza Freitas</li>
+  <li>Maria Victoria Tutiya</li>
+  <li>Micael Batista da Silva</li>
+  <li>Ruany Rodrigues Nascimento Hott</li>
+</ul>
+
+<p><strong>Supervisão e Responsabilidade Técnica:</strong></p>
+<ul style="margin-bottom: 25px;"> <!-- Espaçamento aqui -->
+  <li>Profª. Lilian Beatriz Ferreira Longo — CRP: 04/84775</li>
+</ul>
+
+<p><strong>Instituição responsável e contato:</strong></p>
+<ul>
+  <li>Centro Universitário UNIFACIG — Campus Manhuaçu/MG</li>
+  <li>Telefone de contato: (33) 3339-5500</li>
+</ul>
+
+    <h2>2. Quais dados coletamos</h2>
+    <ul>
+      <li>Nome completo, idade, e-mail, telefone e cidade;</li>
+      <li>Motivo de interesse relatado no formulário;</li>
+      <li>Preferências de horário e como você conheceu o grupo (opcional).</li>
+    </ul>
+
+    <h2>3. Para que usamos</h2>
+    <p>Os dados coletados serão utilizados exclusivamente para fins acadêmicos e pedagógicos, como parte das atividades práticas do curso de Psicologia. O objetivo é integrar os conhecimentos teóricos à experiência de campo dos estudantes, promovendo ações de orientação e escuta formativa com os participantes selecionados.
+
+Nota de Privacidade: Todas as informações serão tratadas com total sigilo, confitencialidade e respeito à sua privacidade.</p>
+
+    <h2>4. Dado sensível de saúde</h2>
+    <p>As informações fornecidas no campo "Motivo de interesse" são consideradas dados sensíveis de saúde, de acordo com a LGPD. Elas serão utilizadas exclusivamente pela equipe responsável para avaliar sua elegibilidade, alinhar as expectativas e organizar o grupo de forma segura e acolhedora.
+      De acordo com meus direitos definidos pela Lei Geral de Proteção de Dados (Lei Federal nº 13.709/2018) e da Lei do Marco Civil da Internet no Brasil (Lei Federal nº 12.965/2014), dou meu consentimento para a utilização dos meus dados pessoais colhidos por esse sistema de informação, com o objetivo exclusivo de atendimento clínico individual relacionado à paciente que buscam preservar sua saúde mental no Centro Universitário UNIFACIG e Clínica UNIFACIG. Estou ciente o Centro Universitário preservará minha privacidade e o sigilo dos dados fornecidos.</p>
+
+    <h2>5. Por quanto tempo guardamos</h2>
+    <p><mark>Os dados e informações coletados serão armazenados de forma segura apenas durante o período de vigência de cinco anos.
+
+Após a conclusão das atividades acadêmicas do período, todas as informações pessoais e respostas serão permanentemente excluídas. Nenhum dado pessoal será compartilhado, divulgado ou utilizado para qualquer outra finalidade além da expressa neste documento.</mark></p>
+
+    <h2>6. Seus direitos</h2>
+    <p>Você tem total controle sobre suas informações. A qualquer momento, você pode solicitar a confirmação, o acesso, a correção ou a exclusão definitiva dos seus dados de nossa base. Para isso, basta entrar em contato conosco pelo e-mail: 2420090@sempre.unifacig.edu.br</p>
+
+    <h2>7. Segurança</h2>
+    <p>Seus dados e seu relato estão seguros. Todas as respostas enviadas por este formulário são armazenadas em ambiente digital restrito e protegido, sendo acessadas apenas pela equipe profissional vinculada ao projeto. Não compartilhamos suas informações com terceiros.</p>
+
+    <a class="back" onclick="closePrivacy(); return false;">← Voltar ao formulário</a>
+  </main>
+</div>
+
+<script>
+const form = document.getElementById('form');
+const okScreen = document.getElementById('ok');
+const formWrap = document.getElementById('formWrap');
+const btn = document.getElementById('btn');
+
+const privacyModal = document.getElementById('privacyModal');
+function openPrivacy(){
+  privacyModal.style.display = 'block';
+  window.scrollTo(0, 0);
+}
+function closePrivacy(){
+  privacyModal.style.display = 'none';
+}
+
+// URL atualizada da implantação do Apps Script
+const SUBMIT_URL = 'https://script.google.com/macros/s/AKfycbxQyIOZWpTynbmzBWbNP8T853D7PEBYUpKksOpWaLrdX4zLup48aBvM1JaekDZzcL8x/exec';
+
+const DRAFT_KEY = 'grupoterapia-draft';
+const RATE_LIMIT_KEY = 'grupoterapia-last-submit';
+const RATE_LIMIT_MS = 60 * 1000;
+
+function logError(context, error){
+  console.error('[grupoterapia-form]', context, error);
+}
+window.addEventListener('error', function(e){ logError('window.onerror', e.error || e.message); });
+
+const fieldIds = ['name','age','email','phone','city','interestReason','referralSource'];
+const checkIds = ['availableAtNight','wantsAnxietyGroup','consent'];
+
+function showError(id, msg){
+  const el = document.getElementById('err-' + id);
+  const input = document.getElementById(id);
+  if(!el) return;
+  el.textContent = msg;
+  el.style.display = msg ? 'block' : 'none';
+  if(input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+}
+
+function clearErrors(){
+  [...fieldIds, 'consent', 'form'].forEach(id => showError(id, ''));
+}
+
+const phoneInput = document.getElementById('phone');
+phoneInput.addEventListener('input', function(){
+  let digits = phoneInput.value.replace(/\D/g, '').slice(0, 11);
+  if(digits.length > 10){
+    phoneInput.value = digits.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3').replace(/-$/, '');
+  } else if(digits.length > 5){
+    phoneInput.value = digits.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3').replace(/-$/, '');
+  } else if(digits.length > 2){
+    phoneInput.value = digits.replace(/(\d{2})(\d{0,5})/, '($1) $2');
+  } else if(digits.length > 0){
+    phoneInput.value = '(' + digits;
+  }
+  saveDraft();
+});
+
+const reasonInput = document.getElementById('interestReason');
+const reasonCounter = document.getElementById('interestReasonCounter');
+reasonInput.addEventListener('input', function(){
+  reasonCounter.textContent = reasonInput.value.length + '/500';
+  saveDraft();
+});
+
+function saveDraft(){
+  try{
+    const draft = {};
+    fieldIds.forEach(id => draft[id] = document.getElementById(id).value);
+    checkIds.forEach(id => draft[id] = document.getElementById(id).checked);
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+  }catch(e){}
+}
+
+function loadDraft(){
+  try{
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if(!raw) return;
+    const draft = JSON.parse(raw);
+    fieldIds.forEach(id => { if(draft[id] !== undefined) document.getElementById(id).value = draft[id]; });
+    checkIds.forEach(id => { if(draft[id] !== undefined) document.getElementById(id).checked = draft[id]; });
+    reasonCounter.textContent = reasonInput.value.length + '/500';
+  }catch(e){}
+}
+
+function clearDraft(){
+  try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
+}
+
+fieldIds.forEach(id => {
+  const el = document.getElementById(id);
+  if(id === 'referralSource'){ el.addEventListener('change', saveDraft); return; }
+  if(id !== 'phone' && id !== 'interestReason') el.addEventListener('input', saveDraft);
+});
+checkIds.forEach(id => document.getElementById(id).addEventListener('change', saveDraft));
+
+loadDraft();
+
+function validate(data){
+  let valid = true;
+
+  if(!data.name || data.name.trim().length < 3){
+    showError('name', 'Informe seu nome completo.');
+    valid = false;
+  }
+
+  const age = Number(data.age);
+  if(!data.age || isNaN(age) || age < 12 || age > 110){
+    showError('age', 'Informe uma idade válida.');
+    valid = false;
+  }
+
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email || '');
+  if(!emailOk){
+    showError('email', 'Informe um e-mail válido.');
+    valid = false;
+  }
+
+  const phoneDigits = (data.phone || '').replace(/\D/g, '');
+  if(phoneDigits.length < 10){
+    showError('phone', 'Informe um telefone válido com DDD.');
+    valid = false;
+  }
+
+  if(!data.city || data.city.trim().length < 2){
+    showError('city', 'Informe sua cidade.');
+    valid = false;
+  }
+
+  if(!data.interestReason || data.interestReason.trim().length < 5){
+    showError('interestReason', 'Conte um pouco sobre seu interesse.');
+    valid = false;
+  }
+
+  if(!data.consent){
+    showError('consent', 'É preciso autorizar o uso dos dados para enviar a inscrição.');
+    valid = false;
+  }
+
+  return valid;
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  clearErrors();
+
+  if(document.getElementById('website').value){
+    return;
+  }
+
+  const lastSubmit = Number(localStorage.getItem(RATE_LIMIT_KEY) || 0);
+  if(Date.now() - lastSubmit < RATE_LIMIT_MS){
+    showError('form', 'Você já enviou uma inscrição há pouco. Aguarde um instante e tente novamente.');
+    return;
+  }
+
+  const data = {
+    name: document.getElementById('name').value,
+    age: document.getElementById('age').value,
+    email: document.getElementById('email').value,
+    phone: document.getElementById('phone').value,
+    city: document.getElementById('city').value,
+    interestReason: document.getElementById('interestReason').value,
+    referralSource: document.getElementById('referralSource').value,
+    availableAtNight: document.getElementById('availableAtNight').checked,
+    wantsAnxietyGroup: document.getElementById('wantsAnxietyGroup').checked,
+    consent: document.getElementById('consent').checked
+  };
+
+  if(!validate(data)){
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(function(){ controller.abort(); }, 15000);
+
+  fetch(SUBMIT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(data),
+    signal: controller.signal
+  })
+    .then(function(res){ clearTimeout(timeoutId); return res.json(); })
+    .then(function(result){
+      if(!result || !result.ok){
+        throw new Error('Falha no envio');
+      }
+      localStorage.setItem(RATE_LIMIT_KEY, String(Date.now()));
+      clearDraft();
+      formWrap.style.display = 'none';
+      okScreen.style.display = 'block';
+    })
+    .catch(function(err){
+      clearTimeout(timeoutId);
+      logError('submit', err);
+      const msg = err.name === 'AbortError'
+        ? 'O envio demorou demais e foi cancelado. Verifique sua conexão e tente novamente.'
+        : (err.message || 'Não foi possível enviar agora. Verifique sua conexão e tente novamente.');
+      showError('form', msg);
+      btn.disabled = false;
+      btn.textContent = 'Enviar inscrição';
+    });
+});
+</script>
+</body>
+</html>
